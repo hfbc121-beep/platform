@@ -1,0 +1,327 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>اقتصادات المعلومات والمعرفة | الملخصات العادية</title>
+  <style>
+    :root {
+      --primary: #0b5d3b;
+      --primary-light: #137a4f;
+      --primary-soft: #ecfdf5;
+      --bg: #f4f7f5;
+      --white: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #dce7e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: var(--white);
+      padding: 16px 24px;
+      box-shadow: 0 4px 16px rgba(11, 93, 59, 0.12);
+    }
+
+    .nav-container {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .logo span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: #a7f3d0;
+    }
+
+    main {
+      flex: 1;
+      max-width: 1060px;
+      width: 100%;
+      margin: 36px auto;
+      padding: 0 16px;
+    }
+
+    .hero {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-right: 6px solid var(--primary);
+      border-radius: 16px;
+      padding: 20px 24px;
+      margin-bottom: 26px;
+      box-shadow: 0 8px 22px rgba(11, 93, 59, 0.05);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero h1 {
+      color: var(--primary);
+      font-size: 1.45rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.9rem;
+      margin-top: 4px;
+    }
+
+    .count-tag {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #a7f3d0;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 700;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .section-card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 16px;
+      padding: 22px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 20px;
+      min-height: 185px;
+      box-shadow: 0 8px 20px rgba(11, 93, 59, 0.05);
+      transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
+      cursor: pointer;
+    }
+
+    .section-card:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+      box-shadow: 0 14px 28px rgba(11, 93, 59, 0.12);
+    }
+
+    .top-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .num-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: var(--primary-soft);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .pdf-chip {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bbf7d0;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+    }
+
+    .section-title {
+      font-size: 1.15rem;
+      font-weight: 800;
+      color: var(--text);
+      line-height: 1.45;
+      margin-top: 12px;
+    }
+
+    .section-sub {
+      font-size: 0.85rem;
+      color: var(--muted);
+      margin-top: 6px;
+      line-height: 1.5;
+    }
+
+    .open-btn {
+      width: 100%;
+      background: var(--primary);
+      color: var(--white);
+      border: none;
+      padding: 11px 14px;
+      border-radius: 10px;
+      font-size: 0.92rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color 0.2s;
+    }
+
+    .open-btn:hover {
+      background: var(--primary-light);
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      background: var(--white);
+      border-top: 1px solid #e2e8f0;
+      margin-top: 32px;
+    }
+
+    @media (max-width: 720px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="regular-summaries.html" class="logo">
+        اقتصادات المعلومات والمعرفة
+        <span>الملخصات العادية • الفرقة الثانية</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div>
+        <h1>اقتصادات المعلومات والمعرفة</h1>
+        <p>اختر المجموعة المطلوبة لعرض الملخص الخاص بها</p>
+      </div>
+      <div class="count-tag">4 خانات</div>
+    </div>
+
+    <div class="grid" id="sectionsGrid"></div>
+  </main>
+
+  <footer>
+    منصة الملخصات © 2026
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC9_88iHLv-oZ52417DeAm8FYwz0_jvQg0",
+      authDomain: "azhar-platform.firebaseapp.com",
+      databaseURL: "https://azhar-platform-default-rtdb.firebaseio.com",
+      projectId: "azhar-platform",
+      storageBucket: "azhar-platform.firebasestorage.app",
+      messagingSenderId: "1029197715164",
+      appId: "1:1029197715164:web:d6065ec3850168b9658619"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const reqId = localStorage.getItem("studentReqId");
+    if (!reqId) {
+      window.location.href = "index.html";
+    } else {
+      const snap = await get(ref(db, "requests/" + reqId));
+      const data = snap.val();
+      if (!data || data.status !== "approved") {
+        window.location.href = "waiting.html";
+      }
+    }
+
+    const sections = [
+      {
+        title: "المجموعة الأولى: الأساس المفاهيمي والأهمية",
+        desc: "الفصل الأول والثاني — المفاهيم الأساسية، الفروق الجوهرية، والأهمية والانعكاسات",
+        url: "eco-group-1-concepts-importance.html"
+      },
+      {
+        title: "المجموعة الثانية: انعكاسات اقتصاد المعلومات على القطاعات",
+        desc: "الفصول من الثالث للسادس — المجال التربوي، المعلوماتي والبحثي، التكنولوجي، والصحي والاجتماعي والاقتصادي",
+        url: "eco-group-2-sectors-impact.html"
+      },
+      {
+        title: "المجموعة الثالثة: التنمية، سوق العمل، والتجارب الدولية",
+        desc: "الفصول من السابع للتاسع — التنمية المستدامة، ريادة الأعمال وسوق العمل، والتجارب العالمية والعربية",
+        url: "eco-group-3-development-labor-experiments.html"
+      },
+      {
+        title: "المجموعة الرابعة: التحول والتحديات",
+        desc: "الفصل العاشر والحادي عشر — التحول نحو اقتصاد المعرفة والتحديات والمعوقات",
+        url: "eco-group-4-transformation-challenges.html"
+      }
+    ];
+
+    const grid = document.getElementById("sectionsGrid");
+
+    sections.forEach((sec, idx) => {
+      const card = document.createElement("div");
+      card.className = "section-card";
+      card.innerHTML = `
+        <div>
+          <div class="top-row">
+            <span class="num-badge">0${idx + 1}</span>
+            <span class="pdf-chip">PDF</span>
+          </div>
+          <h2 class="section-title">${sec.title}</h2>
+          <p class="section-sub">${sec.desc}</p>
+        </div>
+        <button type="button" class="open-btn">فتح الخانة ←</button>
+      `;
+
+      card.addEventListener("click", () => {
+        if (!sec.url || sec.url === "PUT_PDF_LINK_HERE") {
+          alert(`لسه متركبش لينك الـ PDF بتاع "${sec.title}".`);
+          return;
+        }
+        if (sec.url.endsWith(".html")) {
+          window.location.href = sec.url;
+        } else {
+          window.open(sec.url, "_blank");
+        }
+      });
+
+      grid.appendChild(card);
+    });
+  </script>
+
+</body>
+</html>

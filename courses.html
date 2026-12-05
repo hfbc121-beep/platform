@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>أقسام المنصة | الفرقة الثانية</title>
+  <style>
+    :root {
+      --primary: #0b5d3b;
+      --primary-light: #137a4f;
+      --bg: #f4f7f5;
+      --white: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --locked-bg: #f8fafc;
+      --locked-border: #cbd5e1;
+      --gold-bg: #fef3c7;
+      --gold-text: #b45309;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: var(--primary);
+      color: var(--white);
+      padding: 16px 24px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .logo span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: #a7f3d0;
+    }
+
+    .badge-ok {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+    }
+
+    main {
+      flex: 1;
+      max-width: 900px;
+      width: 100%;
+      margin: 36px auto;
+      padding: 0 16px;
+    }
+
+    .page-head {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .page-head h1 {
+      color: var(--primary);
+      font-size: 1.55rem;
+      margin-bottom: 8px;
+    }
+
+    .page-head p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 22px;
+    }
+
+    .section-card {
+      background: var(--white);
+      border: 1.5px solid #dbe5df;
+      border-top: 5px solid var(--primary);
+      border-radius: 16px;
+      padding: 26px 22px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 10px 25px rgba(11, 93, 59, 0.06);
+      transition: transform 0.2s, box-shadow 0.2s;
+      cursor: pointer;
+    }
+
+    .section-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 14px 30px rgba(11, 93, 59, 0.11);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .icon-box {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      background: #ecfdf5;
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.4rem;
+      font-weight: 700;
+    }
+
+    .status-pill {
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .open-pill {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .locked-pill {
+      background: var(--gold-bg);
+      color: var(--gold-text);
+    }
+
+    .section-card h2 {
+      font-size: 1.25rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .section-card p {
+      color: var(--muted);
+      font-size: 0.92rem;
+      line-height: 1.65;
+    }
+
+    .card-btn {
+      width: 100%;
+      border: none;
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .btn-open {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .btn-open:hover {
+      background: var(--primary-light);
+    }
+
+    /* الخانة المقفولة */
+    .section-card.locked {
+      background: var(--locked-bg);
+      border-color: var(--locked-border);
+      border-top-color: #94a3b8;
+      opacity: 0.9;
+      cursor: not-allowed;
+    }
+
+    .section-card.locked:hover {
+      transform: none;
+      box-shadow: 0 10px 25px rgba(11, 93, 59, 0.06);
+    }
+
+    .section-card.locked .icon-box {
+      background: #e2e8f0;
+      color: #475569;
+    }
+
+    .btn-locked {
+      background: #e2e8f0;
+      color: #475569;
+      cursor: not-allowed;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      display: none;
+      z-index: 999;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      background: var(--white);
+      border-top: 1px solid #e2e8f0;
+    }
+
+    @media (max-width: 700px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        منصة الملخصات
+        <span>الفرقة الثانية • مكتبات ومعلومات وتكنولوجيا</span>
+      </a>
+      <div class="badge-ok">اشتراك مفعل ✓</div>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <h1>اختر القسم اللي عايز تبدأ بيه</h1>
+      <p>المحتوى الأساسي متاح ليك دلوقتي، وقسم ليلة الامتحان هيتفتح في وقته المناسب</p>
+    </div>
+
+    <div class="cards-grid">
+      <!-- الخانة الأولى: الملخصات العادية (مفتوحة) -->
+      <div class="section-card" onclick="goToNormalSummaries()">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">📚</div>
+            <span class="status-pill open-pill">متاح الآن</span>
+          </div>
+          <h2 style="margin-top: 14px;">ملخصات عادية</h2>
+          <p>ملخصات المنهج الأساسية للفرقة الثانية (7 مواد) مع ملفات الـ PDF الخاصة بكل مادة.</p>
+        </div>
+        <button type="button" class="card-btn btn-open" onclick="event.stopPropagation(); goToNormalSummaries();">
+          دخول الملخصات العادية ←
+        </button>
+      </div>
+
+      <!-- الخانة الثانية: ليلة الامتحان (مقفولة حالياً) -->
+      <div class="section-card locked" onclick="showLockedNotice()">
+        <div>
+          <div class="card-top">
+            <div class="icon-box">🔒</div>
+            <span class="status-pill locked-pill">مقفول حالياً</span>
+          </div>
+          <h2 style="margin-top: 14px;">ملخصات ليلة الامتحان</h2>
+          <p>مراجعات مركزة وخلاصة الليالي قبل الامتحانات — سيتم فتح هذا القسم في وقت ليالي الامتحانات.</p>
+        </div>
+        <button type="button" class="card-btn btn-locked" onclick="event.stopPropagation(); showLockedNotice();">
+          🔒 مقفول حالياً
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toastBox">🔒 قسم ملخصات ليلة الامتحان مقفول حالياً وهيتفتح وقت ليالي الامتحانات</div>
+
+  <footer>
+    منصة الملخصات © 2026
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC9_88iHLv-oZ52417DeAm8FYwz0_jvQg0",
+      authDomain: "azhar-platform.firebaseapp.com",
+      databaseURL: "https://azhar-platform-default-rtdb.firebaseio.com",
+      projectId: "azhar-platform",
+      storageBucket: "azhar-platform.firebasestorage.app",
+      messagingSenderId: "1029197715164",
+      appId: "1:1029197715164:web:d6065ec3850168b9658619"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    // التحقق من أن الطالب تم قبوله فعلاً في قاعدة البيانات
+    const reqId = localStorage.getItem("studentReqId");
+    if (!reqId) {
+      window.location.href = "index.html";
+    } else {
+      const snap = await get(ref(db, "requests/" + reqId));
+      const data = snap.val();
+      if (!data || data.status !== "approved") {
+        window.location.href = "waiting.html";
+      }
+    }
+
+    window.goToNormalSummaries = function () {
+      window.location.href = "normal-summaries.html";
+    };
+
+    window.showLockedNotice = function () {
+      const toast = document.getElementById("toastBox");
+      toast.style.display = "block";
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.style.display = "none";
+      }, 2500);
+    };
+  </script>
+
+</body>
+</html>

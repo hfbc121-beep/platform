@@ -1,0 +1,491 @@
+html_code = """<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المجموعة الثالثة: التصنيف والتحليل الموضوعي | العمليات الفنية</title>
+  <style>
+    :root {
+      --primary: #0b5d3b;
+      --primary-light: #137a4f;
+      --primary-soft: #ecfdf5;
+      --bg: #f4f7f5;
+      --white: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #dce7e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.75;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: var(--white);
+      padding: 16px 24px;
+      box-shadow: 0 4px 16px rgba(11, 93, 59, 0.12);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-container {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .logo span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: #a7f3d0;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 8px 14px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    main {
+      flex: 1;
+      max-width: 1060px;
+      width: 100%;
+      margin: 32px auto;
+      padding: 0 16px;
+    }
+
+    .hero {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-right: 6px solid var(--primary);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 22px rgba(11, 93, 59, 0.05);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      color: var(--primary);
+      font-size: 1.4rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #a7f3d0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .quick-nav {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .quick-nav span {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-left: 4px;
+    }
+
+    .quick-nav a {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bbf7d0;
+      padding: 5px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+
+    .quick-nav a:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 20px rgba(11, 93, 59, 0.05);
+    }
+
+    .card h2 {
+      color: var(--primary);
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card h3 {
+      color: var(--primary-light);
+      font-size: 1.02rem;
+      margin: 14px 0 8px;
+    }
+
+    ul, ol {
+      padding-right: 22px;
+      margin-bottom: 10px;
+    }
+
+    li {
+      margin-bottom: 7px;
+    }
+
+    .term {
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .ddc-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px 18px;
+      margin-top: 8px;
+      margin-bottom: 12px;
+    }
+
+    .ddc-item {
+      background: #f9fbfa;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 8px 12px;
+      font-size: 0.92rem;
+    }
+
+    .ddc-item strong {
+      color: var(--primary);
+    }
+
+    .top-btn {
+      display: inline-block;
+      margin-top: 8px;
+      background: var(--primary);
+      color: var(--white);
+      text-decoration: none;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .top-btn:hover {
+      background: var(--primary-light);
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      background: var(--white);
+      border-top: 1px solid #e2e8f0;
+      margin-top: 32px;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 18px 16px;
+      }
+      .hero h1 {
+        font-size: 1.2rem;
+      }
+      .ddc-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <header>
+    <div class="nav-container">
+      <a href="technical-operations.html" class="logo">
+        المجموعة الثالثة: التصنيف والتحليل الموضوعي
+        <span>العمليات الفنية • الفرقة الثانية (الفصول 6 إلى 8)</span>
+      </a>
+      <div class="nav-actions">
+        <a href="technical-operations.html" class="nav-btn">→ العمليات الفنية</a>
+        <a href="courses.html" class="nav-btn">الأقسام</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="hero-top">
+        <h1>المجموعة الثالثة: التصنيف بالخطط العشرية وغير العشرية والتحليل الموضوعي</h1>
+        <span class="badge">المجموعة الثالثة • 5 صفحات</span>
+      </div>
+      <p>ملخص شامل للتصنيف العشري (ديوي والعشري العالمي)، والتصنيف بالخطط غير العشرية (الكونجرس والكولون)، والتحليل الموضوعي ورؤوس الموضوعات والتكشيف والمكانز والاستخلاص.</p>
+    </div>
+
+    <nav class="quick-nav" aria-label="تنقل سريع">
+      <span>انتقل إلى:</span>
+      <a href="#ch6">الفصل السادس: الخطط العشرية</a>
+      <a href="#ch7">الفصل السابع: الخطط غير العشرية</a>
+      <a href="#ch8">الفصل الثامن: التحليل الموضوعي</a>
+    </nav>
+
+    <!-- الفصل السادس -->
+    <section class="card" id="ch6">
+      <h2>الفصل السادس: التصنيف بالخطط العشرية</h2>
+
+      <h3>1. مفهوم التصنيف وأهدافه ووظائفه</h3>
+      <ul>
+        <li><span class="term">تعريف التصنيف:</span> جمع المواد المتشابهة موضوعيًا وفصل غير المتشابهة، وترتيب مصادر المعلومات على الأرفف أو في الفهارس والببليوجرافيات وفقًا للموضوع بما يحقق أقصى نفع للمستفيد.</li>
+        <li><span class="term">طبيعته:</span> يجمع بين الجانب النظري والجانب العملي («فن» يحتاج إلى قواعد ومعايير لضبط الأحكام الشخصية للمصنف).</li>
+        <li><span class="term">أهم وظائفه:</span> تنظيم المقتنيات للاستخدام، مساعدة القارئ في الوصول للمصادر دون مساعدة مباشرة، إبراز الصلات بين الوثائق وتقليل تشتت الموضوعات، الربط بين الرف والفهرس، ودعم التعاون بين المكتبات.</li>
+      </ul>
+
+      <h3>2. خصائص خطة التصنيف الجيدة ومكوناتها وأنواعها</h3>
+      <ul>
+        <li><span class="term">خصائص الخطة الجيدة:</span> المنهجية، الشمول، المرونة وقابلية التوسع، الحداثة والتتابع، كفاءة ودقة المصطلحات، الترميز الواضح المميز، وسهولة الاستخدام وتوافر الإرشادات.</li>
+        <li>
+          <span class="term">الهيكل العام للخطة:</span>
+          <ol>
+            <li>المقدمة والدليل (توضيح فلسفة التقسيم وكيفية استخدام الخطة).</li>
+            <li>الجداول (رئيسية ومساعدة).</li>
+            <li>الكشاف الهجائي النسبي.</li>
+          </ol>
+        </li>
+        <li>
+          <span class="term">أنواع الأنظمة التصنيفية:</span>
+          <ul>
+            <li><strong>حسب المدرسة الفكرية:</strong> تقليدية (تربط تصنيف الكتب بتصنيف المعرفة الفلسفي) وعملية (تفرق بين التصنيف المعرفي والترتيب العملي للأوعية).</li>
+            <li><strong>حسب الحصر:</strong> حاصرة (مثل ديوي والكونجرس)، شبه حاصرة (التصنيف العشري العالمي)، وتحليلية تركيبية (تصنيف الكولون لرانجاناتان).</li>
+            <li><strong>حسب العموم والخصوص:</strong> عامة، متخصصة، وخاصة بنوع معين من المواد.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <h3>3. تصنيف ديوي العشري (DDC)</h3>
+      <ul>
+        <li><span class="term">النشأة والتطور:</span> وضعه ملفيل ديوي وصدرت طبعته الأولى عام 1876 في 44 صفحة (1000 موضوع من 000 إلى 999) ليقضي على مشكلة المكان الثابت عبر الأرقام العشرية، وتوالت طبعاته ومراجعاته (مع إسهامات مثل بسكو، وماي سيمور، وجودفري ديوي، وكستر، وكومارومي) وتوسع في الجداول المساعدة والمجلدات، وظهر في طبعات لاحقة مثل الطبعة العشرين (1989) والواحدة والعشرين (1996). ويُعد تصنيفًا عامًا وحاصرًا وعمليًا.</li>
+      </ul>
+
+      <h3>الأقسام الرئيسية العشرة (000–999)</h3>
+      <div class="ddc-grid">
+        <div class="ddc-item"><strong>000–099:</strong> المعارف العامة</div>
+        <div class="ddc-item"><strong>100–199:</strong> الفلسفة</div>
+        <div class="ddc-item"><strong>200–299:</strong> الديانات</div>
+        <div class="ddc-item"><strong>300–399:</strong> العلوم الاجتماعية</div>
+        <div class="ddc-item"><strong>400–499:</strong> اللغات</div>
+        <div class="ddc-item"><strong>500–599:</strong> العلوم الطبيعية</div>
+        <div class="ddc-item"><strong>600–699:</strong> العلوم التطبيقية</div>
+        <div class="ddc-item"><strong>700–799:</strong> الفنون الجميلة</div>
+        <div class="ddc-item"><strong>800–899:</strong> الآداب</div>
+        <div class="ddc-item"><strong>900–999:</strong> التاريخ</div>
+      </div>
+
+      <ul>
+        <li><span class="term">التدرج والهرمية:</span> يقسم كل قسم إلى 10 فروع، وكل فرع إلى 10 شعب، مع استخدام الفاصلة العشرية بعد الأعداد الثلاثة الأساسية للتدرج من العام إلى الخاص إلى الأخص.</li>
+        <li><span class="term">مكوناته:</span> المقدمة، دليل الاستخدام، الخلاصات الثلاث، جداول التصنيف، الجداول المساعدة، والكشاف الهجائي النسبي.</li>
+        <li><span class="term">النقد:</span> عدم الالتزام الكامل بتدرج الموضوع من العام للخاص في بعض الأقسام (مثل اللغات والآداب والتاريخ)، ومراعاة السياق الغربي مما يستدعي تعديلات لملاءمة المكتبة العربية.</li>
+      </ul>
+
+      <h3>4. التصنيف العشري العالمي (UDC)</h3>
+      <ul>
+        <li><span class="term">النشأة والتنظيم:</span> طوره هنري لافونتين وبول أوتليه انطلاقًا من تصنيف ديوي لتلبية أغراض التوثيق والببليوجرافيا العالمية (صدرت طبعته الأولى بالفرنسية عام 1899)، ويشرف عليه الاتحاد الدولي للتوثيق (FID) عبر لجانه ومراجعة مقترحات P-notes ونشر التوسيعات.</li>
+        <li><span class="term">الرمز والتركيب:</span> لا يلتزم بالحد الأدنى لثلاثة أعداد، ويستخدم الفاصلة بعد كل ثلاثة أعداد في الرقم البسيط، ويعتمد بكثافة على التركيب عبر إضافات عامة وخاصة وعلامات ربط وتخصيص مثل (+) و(/) و(:) و([ ]) واللغة والشكل والزمان والمكان.</li>
+        <li><span class="term">السمات والمراجعة:</span> يتميز بشمولية كبيرة (أكثر من 100,000 موضوع في قوائمه الرئيسية) وملاءمة للاسترجاع المحوسب، ويستخدم سياسة «التمويت» (ترك رمز 10 سنوات قبل إعادة توظيفه)، ومن أبرز عيوبه طول الأرقام الناتج عن التخصص والتركيب.</li>
+      </ul>
+    </section>
+
+    <!-- الفصل السابع -->
+    <section class="card" id="ch7">
+      <h2>الفصل السابع: التصنيف بالخطط غير العشرية</h2>
+
+      <h3>1. القواعد العامة للتصنيف العملي وتحديد موضوع المصدر</h3>
+      <ul>
+        <li>
+          <span class="term">أبرز القواعد العامة:</span>
+          <ol>
+            <li>وضع الكتاب حيث يحقق أعظم فائدة لمستفيدي المكتبة.</li>
+            <li>التصنيف بالموضوع أولًا ثم بالشكل (إلا في الموضوعات الشكلية كدوائر المعارف العامة حيث يغلب الشكل).</li>
+            <li>التخصيص تحت الرأس المحدد المناسب لدرجة تغطية المصدر وعمقه.</li>
+            <li>في معالجة موضوعين: يُصنّف تحت الموضوع الرئيسي أو ذي الحيز الأكبر، وعند التساوي يُصنّف تحت الموضوع الأول.</li>
+            <li>في معالجة ثلاثة موضوعات أو أكثر بالتساوي: يُصنّف تحت الموضوع الأشمل الجامع لها.</li>
+            <li>إذا وصف موضوع موضوعًا آخر: يُصنّف تحت الموضوع الموصوف.</li>
+            <li>الموضوع المحدود بمنطقة جغرافية: يُصنّف أولًا تحت الموضوع ثم التقسيم الجغرافي.</li>
+            <li>عند عدم وجود مكان (موضوع مستحدث أو شديد التخصص): يُختار أقرب مكان مناسب له في الجداول.</li>
+          </ol>
+        </li>
+        <li><span class="term">وسائل تحديد الموضوع:</span> فحص العنوان (مع الحذر من العناوين المضللة)، قائمة المحتويات، عناوين الفصول، المقدمة، الكشاف، الخلاصات، قراءة أجزاء من النص، المصادر الخارجية، واستشارة المتخصصين؛ يليها استخدام الكشاف النسبي مع الحذر من الاعتماد عليه وحده وتدوين قرارات المصنف لضمان الاتساق.</li>
+      </ul>
+
+      <h3>2. مجالات التصنيف وأسس تصنيف المواد ورقم الطلب</h3>
+      <ul>
+        <li><span class="term">مجالات التصنيف:</span> التصنيف الفلسفي، والتصنيف التطبيقي (الوراقي) الذي مر بمراحل تاريخية من اليونان والعصر الإسلامي والنهضة الأوروبية إلى الخطط العامة والمتخصصة والخاصة.</li>
+        <li><span class="term">أسس تصنيف المواد:</span> الموضوع، النوع / الاسم، المكان الجغرافي، التاريخ (تسلسل تاريخي أو يوم/شهر/سنة)، الشكل الظاهري، والشكل الموضوعي.</li>
+        <li><span class="term">رقم الطلب وأدوات العمل:</span> يختلف رقم الطلب بين المكتبات المخزنية والأرفف المفتوحة (حيث يضم رقم التصنيف ورموز تمييز المؤلف والعنوان أو المترجم له في التراجم، أو رمز القصص)، ويستعين المصنف بمعاجم البلدان واللغة والتواريخ والتراجم والموسوعات والقوائم الببليوجرافية.</li>
+      </ul>
+
+      <h3>3. موقع التصنيف وركائز الخطط وطرق الترقيم</h3>
+      <ul>
+        <li><span class="term">موقع التصنيف:</span> يقع ضمن الدراسات الوظيفية في تقسيم سعد الهجرسي، وضمن وظيفة الإعداد الفني والببليوجرافي في أنشطة المكتبات.</li>
+        <li><span class="term">ركائز الخطط:</span> الأقسام الرئيسية، القوائم الإضافية، والكشافات: النسبي (الذي يجمع الموضوع وتفريعاته وجوانبه)، وغير النسبي (الذي يذكر الموضوع فقط).</li>
+        <li><span class="term">مكونات الخطط العملية وطرق الترقيم:</span> تضم الألفاظ والعبارات، التفريع من العام للخاص، المنطق، طرق ورموز الترقيم، الكشاف، والأرقام الجاهزة والمركبة؛ وتشمل طرق الترقيم: الرقم المسلسل، الأعداد المسلسلة المركبة، الحروف المركبة (أبجدي أو هجائي)، وترقيم ديوي العشري، إلى جانب الأدلة الرمزية.</li>
+      </ul>
+
+      <h3>4. تصنيف مكتبة الكونجرس (LC) وتصنيف الكولون (CC)</h3>
+      <ul>
+        <li><span class="term">تصنيف مكتبة الكونجرس:</span> نشأ عام 1901 لمواجهة مجموعات ضخمة ومتخصصة؛ يعتمد ترقيمًا مختلطًا (حروفًا كبيرة للأقسام الرئيسية والشعب، وأرقامًا متسلسلة وعشرية، وترقيم كتر الفبائيًا) في 21 قسمًا رئيسيًا (A–Z مع ترك حروف للتوسع)، وتأتي التقسيمات في صلب الجداول ولكل قسم كشافه الخاص، ويتميز بملاءمته للمجموعات الضخمة والمتخصصة مع حاجته لمتخصصين ودقة في متابعة التحديثات.</li>
+        <li><span class="term">تصنيف الكولون لرانجاناتان:</span> أول نظام تحليلي تركيبي (وجهي)؛ يقوم على خمسة مبادئ رئيسية: التحليل الوجهي، الفئات الخمس الأساسية للأوجه (الشخصية P، والمادة M، والطاقة E، والمكان S، والزمان T)، تناقص المحسوسية، الدورات والمستويات، وتحليل العلاقات والجوانب. يتكون من القواعد، الجداول، والقوائم الإضافية الأربع، والكتب الكلاسيكية والمقدسة، ويُميّز بين رقم التصنيف ورقم الكتاب لتكوين رقم الطلب، كما تطورت رموزه وعلاماته عبر طبعاته وصولًا للطبعة السابعة.</li>
+      </ul>
+    </section>
+
+    <!-- الفصل الثامن -->
+    <section class="card" id="ch8">
+      <h2>الفصل الثامن: التحليل الموضوعي ورؤوس الموضوعات</h2>
+
+      <h3>1. الفهرسة الموضوعية وأسس قوائم رؤوس الموضوعات</h3>
+      <ul>
+        <li><span class="term">الفهرسة الموضوعية:</span> تمثيل المحتوى الفكري أو الموضوعي لأوعية المعلومات برؤوس موضوعات أو أرقام تصنيف لتجميع المواد ذات الموضوع الواحد وإبراز الموضوعات ذات الصلة.</li>
+        <li><span class="term">أسس وضع القوائم:</span> عدم الاعتماد على الترجمة الحرفية المباشرة من القوائم الأجنبية، واعتماد قواعد واضحة لاختيار الرؤوس أبرزها: رأس الموضوع المخصص (المطابق لسعة موضوع الوثيقة بدقة)، رأس الموضوع الموحد (مصطلح مقنن واحد للمترادفات مع الإحالات)، ورأس الموضوع الشائع الاستخدام لدى الباحثين والمستفيدين.</li>
+      </ul>
+
+      <h3>2. صياغة الرؤوس، التفريعات، الإحالات، والترتيب</h3>
+      <ul>
+        <li><span class="term">صياغة الرؤوس:</span> بسيطة (غالبًا جمع مرفوع، أو مثنى للأسماء الزوجية، أو مفرد للأفكار المجردة وفروع العلم)، مركبة (صفة وموصوف، مضاف ومضاف إليه دون قلب، أو أداة عطف)، ومعقدة (قد يُستخدم فيها القلب لإبراز العنصر الأهم أو تجميع التفريعات)، إضافة إلى أسماء الأشخاص والهيئات والأماكن والحيوانات والنباتات والأمراض.</li>
+        <li><span class="term">التفريعات:</span> شكلية، زمنية، مكانية (تفريع الموضوع بالمكان في العلوم البحتة والتطبيقية وبعض الاقتصاد والفنون، وتفريع المكان بالموضوع في التاريخ والجغرافيا والسياسة والعلوم الاجتماعية الإقليمية)، ووجهية، إضافة إلى قواعد التراجم واللغات والآداب (حيث تُقسم الأنواع الأدبية زمنيًا حسب العصور ولا تُفرّع باسم الدولة).</li>
+        <li><span class="term">الإحالات والترتيب:</span> إحالات «انظر» (من غير المستخدم إلى المستخدم، أو الصيغة المقلوبة أو الكاملة أو الهجاء المستعمل أو الاسم الحقيقي / المستعار) وإحالات «انظر أيضًا» (هابطة، صاعدة، وموازية)، مع قواعد ترقيم موحدة وترتيب هجائي كلمة بكلمة وترتيب زمني للتفريعات الزمنية وتحديث مستمر للقائمة.</li>
+      </ul>
+
+      <h3>3. نماذج القوائم والخطوات العملية وسجل الإسناد</h3>
+      <ul>
+        <li><span class="term">نماذج أجنبية وعربية:</span> قائمة رؤوس موضوعات مكتبة الكونجرس (LCSH) العامة الشاملة، قائمة سيرز (Sears) للمكتبات الصغيرة، قوائم متخصصة مثل (MeSH)؛ ومن القوائم العربية: قائمة رؤوس الموضوعات العربية الكبرى لخليفة والعايدي، وقائمة إبراهيم الخازندار، وجهود المنظمة العربية للتربية والثقافة والعلوم نحو قائمة رؤوس الموضوعات العربية الموحدة.</li>
+        <li><span class="term">الخطوات العملية وسجل الإسناد:</span> التحقق من موضوع الكتاب، اقتراح الرأس، البحث في القائمة، وتوثيق المستخدم / الإحالات، مع الاعتماد على سجل الإسناد الموضوعي لضمان التوحيد والثبات في المكتبة.</li>
+      </ul>
+
+      <h3>4. التكشيف، المكانز، الاستخلاص، والاتجاهات الحديثة</h3>
+      <ul>
+        <li><span class="term">التكشيف والكشافات:</span> إيجاد المداخل أو الواصفات للوصول إلى المعلومات عبر لغات تكشيف مقيدة (قوائم رؤوس موضوعات، خطط تصنيف، مكانز) أو غير مقيدة (لغة طبيعية وكلمات مفتاحية)، وتقييم الأداء بالاستدعاء والدقة، والمقارنة بين الربط المسبق والربط اللاحق، وأنواع الكشافات (الموضوعي، الهجائي، المؤلف، العنوان، KWIC، KWOC، وكشافات الاستشهادات).</li>
+        <li><span class="term">المكانز:</span> أدوات لضبط المصطلحات وعرض علاقاتها الدلالية والهرمية والاتصالية والترادفية (واصفات ولا واصفات)، وتختلف عن قوائم رؤوس الموضوعات في البناء والوظيفة والترتيب.</li>
+        <li><span class="term">الاستخلاص:</span> إعداد تمثيل موجز ودقيق لمحتوى الوثيقة دون تفسير أو نقد مع التمييز بين المستخلص والخلاصة والمقتطف والشرج، ويضم أنواعًا (إعلامي، دلالي، دلالي - إعلامي، نقدي، مصغر، وإحصائي / مجدول) ويُبث عبر نشرات ودوريات وخدمات وقواعد بيانات وحاسبات واستخلاص آلي.</li>
+        <li><span class="term">الاتجاهات الحديثة والتحليل الموضوعي على الويب:</span> التحليل الموضوعي اللفظي والرمزي، التوازن بين المعالجة الآلية والخبرة البشرية، التاكسونومي وتصنيف مصادر الإنترنت، عنقدة الوثائق، التوسيم والفولكسونومي، والأنطولوجيات في بيئة الويب والويب الدلالي.</li>
+      </ul>
+
+      <a href="#top" class="top-btn">↑ العودة لأعلى الصفحة</a>
+    </section>
+  </main>
+
+  <footer>
+    منصة الملخصات © 2026
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC9_88iHLv-oZ52417DeAm8FYwz0_jvQg0",
+      authDomain: "azhar-platform.firebaseapp.com",
+      databaseURL: "https://azhar-platform-default-rtdb.firebaseio.com",
+      projectId: "azhar-platform",
+      storageBucket: "azhar-platform.firebasestorage.app",
+      messagingSenderId: "1029197715164",
+      appId: "1:1029197715164:web:d6065ec3850168b9658619"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const reqId = localStorage.getItem("studentReqId");
+    if (!reqId) {
+      window.location.href = "index.html";
+    } else {
+      const snap = await get(ref(db, "requests/" + reqId));
+      const data = snap.val();
+      if (!data || data.status !== "approved") {
+        window.location.href = "waiting.html";
+      }
+    }
+  </script>
+
+</body>
+</html>
+"""
+
+filename = "group-3-classification-subject-analysis.html"
+with open(filename, "w", encoding="utf-8") as f:
+    f.write(html_code)
+
+print("Saved:", filename)

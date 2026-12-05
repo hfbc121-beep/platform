@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>تسجيل الاشتراك | منصة الملخصات</title>
+  <style>
+    :root {
+      --primary: #0b5d3b;
+      --primary-light: #137a4f;
+      --bg: #f4f7f5;
+      --white: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --gold: #b45309;
+      --gold-bg: #fef3c7;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: var(--primary);
+      color: var(--white);
+      padding: 16px 24px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .logo span {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 400;
+      color: #a7f3d0;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 32px 16px;
+    }
+
+    .wrapper {
+      max-width: 820px;
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1.35fr 0.85fr;
+      gap: 20px;
+      align-items: start;
+    }
+
+    .form-box {
+      background: var(--white);
+      border: 1px solid #e2e8f0;
+      border-top: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 26px;
+      box-shadow: 0 10px 25px rgba(11, 93, 59, 0.07);
+    }
+
+    .form-box h1 {
+      font-size: 1.35rem;
+      color: var(--primary);
+      margin-bottom: 18px;
+    }
+
+    .field {
+      margin-bottom: 15px;
+    }
+
+    .field label {
+      display: block;
+      font-weight: 600;
+      font-size: 0.92rem;
+      margin-bottom: 6px;
+      color: var(--text);
+    }
+
+    .field input {
+      width: 100%;
+      padding: 12px 14px;
+      border: 1.5px solid #cbd5e1;
+      border-radius: 9px;
+      font-size: 0.95rem;
+      outline: none;
+      transition: border-color 0.2s;
+      background-color: #f8fafc;
+    }
+
+    .field input:focus {
+      border-color: var(--primary);
+      background-color: var(--white);
+    }
+
+    .submit-btn {
+      width: 100%;
+      background-color: var(--primary);
+      color: var(--white);
+      border: none;
+      padding: 13px;
+      border-radius: 10px;
+      font-size: 1rem;
+      font-weight: 700;
+      cursor: pointer;
+      margin-top: 6px;
+      transition: background-color 0.2s;
+    }
+
+    .submit-btn:hover {
+      background-color: var(--primary-light);
+    }
+
+    .submit-btn:disabled {
+      opacity: 0.7;
+      cursor: not-allowed;
+    }
+
+    .note-box {
+      background: var(--white);
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 20px;
+      box-shadow: 0 10px 25px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .price-tag {
+      background-color: var(--gold-bg);
+      color: var(--gold);
+      border: 1px solid #fde68a;
+      padding: 16px;
+      border-radius: 10px;
+      text-align: center;
+    }
+
+    .price-tag span {
+      display: block;
+      font-size: 0.9rem;
+      margin-bottom: 4px;
+      font-weight: 600;
+    }
+
+    .price-tag strong {
+      font-size: 1.8rem;
+      font-weight: 800;
+    }
+
+    .sample-btn {
+      display: block;
+      width: 100%;
+      text-align: center;
+      background-color: #ecfdf5;
+      color: var(--primary);
+      border: 1.5px solid var(--primary);
+      padding: 12px 14px;
+      border-radius: 10px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      text-decoration: none;
+      transition: 0.2s;
+    }
+
+    .sample-btn:hover {
+      background-color: var(--primary);
+      color: var(--white);
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid #e2e8f0;
+      background: var(--white);
+    }
+
+    @media (max-width: 720px) {
+      .wrapper {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        منصة الملخصات
+        <span>الفرقة الثانية • مكتبات ومعلومات وتكنولوجيا</span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wrapper">
+
+      <div class="form-box">
+        <h1>بيانات الاشتراك</h1>
+
+        <form id="registerForm">
+          <div class="field">
+            <label for="studentName">اسم الطالب</label>
+            <input type="text" id="studentName" placeholder="اكتب اسمك..." required />
+          </div>
+
+          <div class="field">
+            <label for="studentPhone">رقم الهاتف</label>
+            <input type="tel" id="studentPhone" placeholder="01xxxxxxxxx" required />
+          </div>
+
+          <div class="field">
+            <label for="transferNumber">رقم التحويل</label>
+            <input type="text" id="transferNumber" placeholder="اكتب رقم التحويل..." required />
+          </div>
+
+          <button type="submit" class="submit-btn" id="submitBtn">إرسال</button>
+        </form>
+      </div>
+
+      <aside class="note-box">
+        <div class="price-tag">
+          <span>ملحوظة: سعر المنصة</span>
+          <strong>50 جنيه</strong>
+        </div>
+
+        <a href="sample.html" class="sample-btn">مشاهدة عينة من الملخصات قبل الاشتراك</a>
+      </aside>
+
+    </div>
+  </main>
+
+  <footer>
+    منصة الملخصات © 2026
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, push, set } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC9_88iHLv-oZ52417DeAm8FYwz0_jvQg0",
+      authDomain: "azhar-platform.firebaseapp.com",
+      databaseURL: "https://azhar-platform-default-rtdb.firebaseio.com",
+      projectId: "azhar-platform",
+      storageBucket: "azhar-platform.firebasestorage.app",
+      messagingSenderId: "1029197715164",
+      appId: "1:1029197715164:web:d6065ec3850168b9658619"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const form = document.getElementById("registerForm");
+    const submitBtn = document.getElementById("submitBtn");
+
+    form.addEventListener("submit", async function (e) {
+      e.preventDefault();
+
+      const name = document.getElementById("studentName").value.trim();
+      const phone = document.getElementById("studentPhone").value.trim();
+      const transfer = document.getElementById("transferNumber").value.trim();
+
+      submitBtn.disabled = true;
+      submitBtn.innerText = "جاري الإرسال...";
+
+      try {
+        const newReqRef = push(ref(db, "requests"));
+        await set(newReqRef, {
+          name: name,
+          phone: phone,
+          transfer: transfer,
+          status: "pending",
+          createdAt: Date.now()
+        });
+
+        localStorage.setItem("studentReqId", newReqRef.key);
+        window.location.href = "waiting.html";
+      } catch (err) {
+        alert("حصلت مشكلة في الإرسال، جرّب تاني.");
+        submitBtn.disabled = false;
+        submitBtn.innerText = "إرسال";
+      }
+    });
+  </script>
+
+</body>
+</html>

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>عينات الفصل الأول | منصة الملخصات</title>
+  <style>
+    :root {
+      --primary: #0b5d3b;
+      --primary-light: #137a4f;
+      --bg: #f4f7f5;
+      --white: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --soft-green: #ecfdf5;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: var(--primary);
+      color: var(--white);
+      padding: 16px 24px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-container {
+      max-width: 1050px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .back-btn {
+      background-color: var(--white);
+      color: var(--primary);
+      padding: 8px 16px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 0.9rem;
+      transition: 0.2s;
+    }
+
+    .back-btn:hover {
+      background-color: var(--soft-green);
+    }
+
+    main {
+      max-width: 1050px;
+      width: 100%;
+      margin: 32px auto;
+      padding: 0 16px;
+      flex: 1;
+    }
+
+    .page-header {
+      text-align: center;
+      margin-bottom: 28px;
+    }
+
+    .page-header h1 {
+      color: var(--primary);
+      font-size: 1.55rem;
+      margin-bottom: 6px;
+    }
+
+    .page-header p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    /* شبكة المربعات السبعة */
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .subject-box {
+      background-color: var(--white);
+      border: 1.5px solid #e2e8f0;
+      border-top: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 24px 18px;
+      text-decoration: none;
+      color: var(--text);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      aspect-ratio: 1 / 1;
+      box-shadow: 0 8px 20px rgba(11, 93, 59, 0.05);
+      transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .subject-box:hover {
+      transform: translateY(-4px);
+      border-color: var(--primary);
+      box-shadow: 0 12px 24px rgba(11, 93, 59, 0.12);
+    }
+
+    .icon-wrap {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background-color: var(--soft-green);
+      color: var(--primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+      transition: background-color 0.2s, color 0.2s;
+    }
+
+    .subject-box:hover .icon-wrap {
+      background-color: var(--primary);
+      color: var(--white);
+    }
+
+    .icon-wrap svg {
+      width: 28px;
+      height: 28px;
+    }
+
+    .subject-box span.title {
+      font-size: 1rem;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--text);
+    }
+
+    .subject-box span.hint {
+      margin-top: 8px;
+      font-size: 0.78rem;
+      color: var(--primary-light);
+      font-weight: 600;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      border-top: 1px solid #e2e8f0;
+      background: var(--white);
+    }
+
+    @media (max-width: 520px) {
+      .subjects-grid {
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+      }
+
+      .subject-box {
+        padding: 18px 12px;
+      }
+
+      .subject-box span.title {
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">منصة الملخصات • عينة مجانية</a>
+      <a href="index.html" class="back-btn">الرجوع للاشتراك</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-header">
+      <h1>عينات الفصل الأول قبل الاشتراك</h1>
+      <p>اضغط على أي مادة لفتح ملخص الفصل الأول بصيغة PDF</p>
+    </div>
+
+    <div class="subjects-grid">
+
+      <!-- 1. تاريخ التربية -->
+      <a href="pdfs/tarikh-el-tarbeya-ch1.pdf" target="_blank" class="subject-box">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"></path>
+            <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"></path>
+          </svg>
+        </div>
+        <span class="title">ملخص الفصل الأول من مادة تاريخ التربية</span>
+        <span class="hint">فتح ملف PDF ↗</span>
+      </a>
+
+      <!-- 2. علم نفس النمو -->
+      <a href="pdfs/elm-el-nafs-ch1.pdf" target="_blank" class="subject-box">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M12 5a4 4 0 0 0-4 4c0 1.5.8 2.8 2 3.5V15h4v-2.5c1.2-.7 2-2 2-3.5a4 4 0 0 0-4-4z"></path>
+            <path d="M9 18h6"></path>
+            <path d="M10 21h4"></path>
+          </svg>
+        </div>
+        <span class="title">ملخص الفصل الأول من مادة علم نفس النمو</span>
+        <span class="hint">فتح ملف PDF ↗</span>
+      </a>
+
+      <!-- 3. تطبيقات الحاسب الآلي -->
+      <a href="pdfs/computer-apps-ch1.pdf" target="_blank" class="subject-box">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2"></rect>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+          </svg>
+        </div>
+        <span class="title">ملخص الفصل الأول من مادة تطبيقات الحاسب الآلي</span>
+        <span class="hint">فتح ملف PDF ↗</span>
+      </a>
+
+      <!-- 4. العمليات الفنية -->
+      <a href="pdfs/technical-ops-ch1.pdf" target="_blank" class="subject-box">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="3"></circle>
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"></path>
+          </svg>
+        </div>
+        <span class="title">ملخص الفصل الأول من مادة العمليات الفنية</span>
+        <span class="hint">فتح ملف PDF ↗</span>
+      </a>
+
+      <!-- 5. اقتصاد المعلومات -->
+      <a href="pdfs/info-econ-ch1.pdf" target="_blank" class="subject-box">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="20" x2="18" y2="10"></line>
+            <line x1="12" y1="20" x2="12" y2="4"></line>
+            <line x1="6" y1="20" x2="6" y2="14"></line>
+          </svg>
+        </div>
+        <span class="title">ملخص الفصل الأول من مادة اقتصاد المعلومات</span>
+        <span class="hint">فتح ملف PDF ↗</span>
+      </a>
+
+      <!-- 6. الإنجليزي -->
+      <a href="pdfs/english-ch1.pdf" target="_blank" class="subject-box">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M4 7h16"></path>
+            <path d="M10 4v3"></path>
+            <path d="M14 7c0 6-4 10-10 11"></path>
+            <path d="M7 11c2 3 5 6 9 7"></path>
+          </svg>
+        </div>
+        <span class="title">ملخص الفصل الأول من مادة الإنجليزي</span>
+        <span class="hint">فتح ملف PDF ↗</span>
+      </a>
+
+      <!-- 7. أجهزة العرض -->
+      <a href="pdfs/display-devices-ch1.pdf" target="_blank" class="subject-box">
+        <div class="icon-wrap">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="4" width="20" height="13" rx="2"></rect>
+            <polygon points="10 8 15 10.5 10 13 10 8"></polygon>
+            <line x1="12" y1="17" x2="12" y2="21"></line>
+            <line x1="8" y1="21" x2="16" y2="21"></line>
+          </svg>
+        </div>
+        <span class="title">ملخص الفصل الأول من مادة أجهزة العرض</span>
+        <span class="hint">فتح ملف PDF ↗</span>
+      </a>
+
+    </div>
+  </main>
+
+  <footer>
+    منصة الملخصات © 2026
+  </footer>
+
+</body>
+</html>

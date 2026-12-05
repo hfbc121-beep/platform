@@ -1,0 +1,549 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المجموعة الأولى: بناء وتنمية المجموعات | العمليات الفنية</title>
+  <style>
+    :root {
+      --primary: #0b5d3b;
+      --primary-light: #137a4f;
+      --primary-soft: #ecfdf5;
+      --bg: #f4f7f5;
+      --white: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --border: #dce7e1;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.75;
+    }
+
+    header {
+      background: linear-gradient(135deg, var(--primary), var(--primary-light));
+      color: var(--white);
+      padding: 16px 24px;
+      box-shadow: 0 4px 16px rgba(11, 93, 59, 0.12);
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .nav-container {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .logo span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: #a7f3d0;
+    }
+
+    .nav-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .nav-btn {
+      background: rgba(255, 255, 255, 0.14);
+      color: var(--white);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      padding: 8px 14px;
+      border-radius: 9px;
+      text-decoration: none;
+      font-size: 0.86rem;
+      font-weight: 600;
+      transition: 0.2s;
+      cursor: pointer;
+    }
+
+    .nav-btn:hover {
+      background: rgba(255, 255, 255, 0.24);
+    }
+
+    main {
+      flex: 1;
+      max-width: 1060px;
+      width: 100%;
+      margin: 32px auto;
+      padding: 0 16px;
+    }
+
+    .hero {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-right: 6px solid var(--primary);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 22px;
+      box-shadow: 0 8px 22px rgba(11, 93, 59, 0.05);
+    }
+
+    .hero-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .hero h1 {
+      color: var(--primary);
+      font-size: 1.4rem;
+    }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .badge {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #a7f3d0;
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .quick-nav {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 14px 18px;
+      margin-bottom: 24px;
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .quick-nav span {
+      font-size: 0.86rem;
+      font-weight: 700;
+      color: var(--primary);
+      margin-left: 4px;
+    }
+
+    .quick-nav a {
+      background: var(--primary-soft);
+      color: var(--primary);
+      border: 1px solid #bbf7d0;
+      padding: 5px 12px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      transition: 0.15s;
+    }
+
+    .quick-nav a:hover {
+      background: var(--primary);
+      color: var(--white);
+    }
+
+    .card {
+      background: var(--white);
+      border: 1.5px solid var(--border);
+      border-top: 4px solid var(--primary);
+      border-radius: 16px;
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      box-shadow: 0 8px 20px rgba(11, 93, 59, 0.05);
+    }
+
+    .card h2 {
+      color: var(--primary);
+      font-size: 1.2rem;
+      margin-bottom: 14px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card h3 {
+      color: var(--primary-light);
+      font-size: 1.02rem;
+      margin: 14px 0 8px;
+    }
+
+    ul, ol {
+      padding-right: 22px;
+      margin-bottom: 10px;
+    }
+
+    li {
+      margin-bottom: 7px;
+    }
+
+    .term {
+      font-weight: 800;
+      color: var(--primary);
+    }
+
+    .policy-box {
+      background: var(--primary-soft);
+      border: 1px solid #bbf7d0;
+      border-radius: 12px;
+      padding: 14px 16px;
+      margin-top: 14px;
+      font-weight: 600;
+      color: var(--text);
+    }
+
+    .table-wrap {
+      overflow-x: auto;
+      margin-top: 10px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 680px;
+      font-size: 0.9rem;
+    }
+
+    th {
+      background: var(--primary);
+      color: var(--white);
+      padding: 12px 14px;
+      text-align: right;
+      font-weight: 700;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+
+    tr:nth-child(even) td {
+      background: #f9fbfa;
+    }
+
+    .top-btn {
+      display: inline-block;
+      margin-top: 8px;
+      background: var(--primary);
+      color: var(--white);
+      text-decoration: none;
+      padding: 9px 16px;
+      border-radius: 9px;
+      font-size: 0.86rem;
+      font-weight: 700;
+    }
+
+    .top-btn:hover {
+      background: var(--primary-light);
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      background: var(--white);
+      border-top: 1px solid #e2e8f0;
+      margin-top: 32px;
+    }
+
+    @media (max-width: 600px) {
+      .card {
+        padding: 18px 16px;
+      }
+      .hero h1 {
+        font-size: 1.2rem;
+      }
+    }
+  </style>
+</head>
+<body id="top">
+
+  <header>
+    <div class="nav-container">
+      <!-- غيّر technical-operations.html إذا كان اسم صفحة العمليات الفنية عندك مختلفًا -->
+      <a href="technical-operations.html" class="logo">
+        المجموعة الأولى: بناء وتنمية المجموعات
+        <span>العمليات الفنية • الفرقة الثانية</span>
+      </a>
+      <div class="nav-actions">
+        <a href="technical-operations.html" class="nav-btn">→ العمليات الفنية</a>
+        <a href="courses.html" class="nav-btn">الأقسام</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <div class="hero">
+      <div class="hero-top">
+        <h1>الفصل الأول: اقتناء أوعية المعلومات في المكتبات ومراكز المعلومات</h1>
+        <span class="badge">المجموعة الأولى • 6 صفحات</span>
+      </div>
+      <p>ملخص شامل للمفاهيم الأساسية، أسس وأدوات ومعايير الاختيار، وطرائق التزويد التقليدية والرقمية.</p>
+    </div>
+
+    <nav class="quick-nav" aria-label="تنقل سريع">
+      <span>انتقل إلى:</span>
+      <a href="#sec1">أولًا: المفاهيم الأساسية</a>
+      <a href="#sec2">ثانيًا: أسس الاختيار</a>
+      <a href="#sec3">ثالثًا: أدوات ومسؤولية الاختيار</a>
+      <a href="#sec4">رابعًا: معايير حسب نوع المكتبة</a>
+      <a href="#sec5">خامسًا: طرائق التزويد</a>
+    </nav>
+
+    <!-- أولًا: المفاهيم الأساسية -->
+    <section class="card" id="sec1">
+      <h2>أولًا: المفاهيم الأساسية في بناء وتنمية المجموعات</h2>
+      <ul>
+        <li><span class="term">الاختيار (Selection):</span> اتخاذ قرار انتقاء مصادر المعلومات الأنسب للمكتبة من خلال أدوات الاختيار المتاحة، ويشترك فيه فئات متعددة من مجتمع المكتبة لا أمين المكتبة وحده.</li>
+        <li><span class="term">التزويد (Acquisition):</span> إضافة مواد جديدة لرصيد المكتبة لتلبية احتياجات المستفيدين وسد أوجه النقص، ويتم عبر الشراء أو الإهداء أو التبادل أو الشراء التعاوني.</li>
+        <li><span class="term">التنظيم (Organization):</span> ترتيب المجموعات لتسهيل الوصول إليها ويقوم على الفهرسة والتصنيف وما ينتج عنهما من أدوات ببليوجرافية.</li>
+        <li><span class="term">تقويم المجموعات (Evaluation):</span> فحص المواد قبل الاقتناء وبعده عدديًا ونوعيًا لقياس ملاءمتها لمجتمع المكتبة وتقديم تغذية راجعة (Feed Back) لتطوير عملية التنمية.</li>
+        <li>
+          <span class="term">الاستبعاد / التنقية (Exclusion):</span> مراجعة وفحص المجموعات لاستبعاد المواد التي فقدت قيمتها للمستفيد، وتشمل:
+          <ul>
+            <li>النسخ المكررة الكثيرة.</li>
+            <li>المواد المتقادمة أو التالفة ماديًا بصورة يتعذر معها الانتفاع بها.</li>
+            <li>المواد غير المناسبة للمستوى التعليمي للمستفيدين.</li>
+            <li>المواد ذات الأخطاء العلمية أو العيوب الفنية.</li>
+            <li>المواد المخالفة لمعتقدات المجتمع.</li>
+          </ul>
+          <strong>مآلات المواد المستبعدة:</strong> التبادل أو الإهداء لمكتبات أخرى، أو البيع لتحقيق عائد مادي، أو الإعدام عند تعذر التصرف لإتاحة مكان لمجموعات حديثة.
+        </li>
+        <li><span class="term">الصيانة (Maintenance):</span> الحفاظ على سلامة المجموعات وحمايتها، وتشمل التجليد، الترميم، والترفيف الجيد.</li>
+        <li><span class="term">الإهداء (Dedication):</span> الحصول على مواد مجانية دون مقابل كهبة للمكتبة.</li>
+        <li><span class="term">التبادل (Exchange):</span> مقايضة مواد (مطبوعة أو غير مطبوعة) مع مكتبات أخرى، وغالبًا ما تكون مواد قليلة الاستخدام أو فائضة أو غير مناسبة لمستوى المكتبة.</li>
+        <li><span class="term">أدوات الاختيار (Selection Tools):</span> الوسائل المطبوعة وغير المطبوعة (مثل قوائم وكتالوجات وإعلانات الناشرين، الببليوجرافيات، الأدلة، والمواقع الإلكترونية) المستخدمة لاختيار المواد قبل التزويد.</li>
+        <li>
+          <span class="term">المجموعات المطبوعة وغير المطبوعة:</span>
+          <ul>
+            <li><strong>المطبوعة:</strong> تعتمد أساسًا على الرموز اللفظية المقروءة (الكتب، الدوريات، النشرات، الموسوعات).</li>
+            <li><strong>غير المطبوعة:</strong> تحمل محتوى مكتوبًا أو مصورًا (ثابتًا أو متحركًا) أو صوتيًا أو سمعيًا بصريًا.</li>
+          </ul>
+        </li>
+      </ul>
+
+      <div class="policy-box">
+        <strong>سياسة تنمية المجموعات:</strong> وثيقة مكتوبة توجه مسار العمل وأهدافه في الاختيار والتزويد والإهداء والتبادل والتقويم والاستبعاد والصيانة، وتراعي المعايير العامة والحرية الفكرية ومستقبل الخدمات.
+      </div>
+    </section>
+
+    <!-- ثانيًا: الأسس العامة لاختيار المجموعات -->
+    <section class="card" id="sec2">
+      <h2>ثانيًا: الأسس العامة لاختيار المجموعات</h2>
+      <ol>
+        <li><span class="term">صلاحية المادة للتداول:</span> دقة الاختيار لتلبية الحاجات ومنع التكدس والنمو غير المرغوب، مع موافقة الحقائق العلمية وعدم تعارضها مع الأهداف القومية أو الدينية أو الأخلاقية أو الاجتماعية أو السياسية.</li>
+        <li><span class="term">الحداثة:</span> تمثيل أحدث ما وصل إليه الفكر الإنساني والعلوم والمخترعات.</li>
+        <li><span class="term">مراعاة خصائص الجمهور:</span> ملاءمة مستوى الصعوبة للجمهور المستهدف.</li>
+        <li><span class="term">حسن عرض المحتوى:</span> ترابط الأجزاء وتماسكها وإثارتها للتشويق والنشاط الفكري.</li>
+        <li><span class="term">البساطة:</span> تفضيل الوسيلة البسيطة الجذابة الواضحة على المعقدة أو المزدحمة.</li>
+        <li><span class="term">التكاليف:</span> المواءمة بين الاختيار والميزانية المحددة بصورة متوازنة.</li>
+        <li><span class="term">سهولة الاستخدام:</span> خاصة للمواد غير المطبوعة وأجهزتها من حيث الخفة والبساطة والكفاءة.</li>
+        <li><span class="term">التوازن:</span> عدم الاهتمام بقسم على حساب قسم آخر.</li>
+        <li><span class="term">مكانة المؤلف أو الناشر:</span> الثقة في الإنتاج الجيد للمؤلفين والناشرين والهيئات المرموقة.</li>
+        <li><span class="term">تاريخ النشر:</span> يختلف أثره حسب التخصص؛ فالمؤلفات التقنية القديمة لا تصلح للهندسة إلا كنموذج قيم، بينما قد تكون الأعمال القديمة أساسية في الفنون أو تاريخ موضوع معين.</li>
+        <li><span class="term">الشكل المادي:</span> الاهتمام بالمطبوع وغير المطبوع معًا لأهميتهما التعليمية.</li>
+        <li><span class="term">اعتبار المجموعة جسمًا حيًّا:</span> يتأثر بالنمو والتقادم والاستهلاك والضياع.</li>
+      </ol>
+    </section>
+
+    <!-- ثالثًا: أدوات الاختيار ومسؤوليته وخطواته -->
+    <section class="card" id="sec3">
+      <h2>ثالثًا: أدوات الاختيار ومسؤوليته وخطواته</h2>
+
+      <h3>أدوات الاختيار</h3>
+      <ol>
+        <li><span class="term">فحص الكتب والمواد:</span> زيارة المتاجر أو إرسال الناشرين نسخًا للفحص؛ وعيوبه بعد المكتبات عن مراكز النشر، وخسارة الناشر لعدم ضمان الشراء، واحتمال غياب الموضوعية أو المجاملة.</li>
+        <li><span class="term">معارض الكتب:</span> خاصة (يقيمها ناشر في مؤسسة أو حي ولا تُلزم بالشراء) وعامة (مثل معرض القاهرة الدولي للكتاب؛ وعيبها عدم الانتظام).</li>
+        <li><span class="term">مقترحات القراء:</span> عبر استمارات مخصصة للجمهور العام، أو أعضاء هيئة التدريس، أو أولياء الأمور والطلاب.</li>
+        <li><span class="term">كتالوجات الناشرين والقوائم التجارية:</span> بيانات ببليوجرافية شبه كاملة لكن يعيبها عدم انتظام الصدور وصعوبة الحصول أحيانًا مثل <em>Whitaker's Books of the Month and Book to Come</em>.</li>
+        <li><span class="term">إعلانات الناشرين:</span> دعائية في الغالب لكنها تُعرّف بالإصدارات الحديثة.</li>
+        <li><span class="term">الببليوجرافيات:</span> مكانية وطنية (مثل النشرة المصرية للمطبوعات NUC) وموضوعية متخصصة (مثل <em>Business Book in Print</em> و<em>Children's Books in Print</em>) وتجارية.</li>
+        <li><span class="term">الأدلة وأدلة الرسائل الجامعية:</span> مثل أدلة الدوريات والرسائل في جامعتي القاهرة والأزهر.</li>
+        <li><span class="term">نقد الكتب بالدوريات:</span> نقد مسهب، أو نبذة / ملاحظة (ربع عمود إلى عمود)، أو نقد جامع مقارن.</li>
+        <li><span class="term">المواقع الإلكترونية وقواعد البيانات:</span> مثل Powell's وNoble &amp; Barnes وAllbookstores وBowker، وخدمات الاسترجاع والشبكات مثل RLIN وDialog.</li>
+      </ol>
+
+      <h3>مسؤولية الاختيار</h3>
+      <ul>
+        <li>ليست حكرًا على أمين المكتبة أو قسم التزويد؛ بل يشارك فيها العاملون (خاصة الإعارة والمراجع والإرشاد عبر الملاحظة وإحصاءات الإعارة)، والمستفيدون، والمتخصصون الموضوعيون والمستشارون.</li>
+        <li><strong>مكتبة الأطفال:</strong> الأولى أن يتولاها أمين مكتبة الطفل لقربه ومعرفته بالأطفال لا اللجان الإدارية المنفصلة عنهم.</li>
+        <li><strong>المكتبات الجامعية:</strong> تتقاسمها إدارة المكتبة وموظفوها وأعضاء هيئة التدريس ولجنة مجلس المكتبة.</li>
+      </ul>
+
+      <h3>خطوات الاختيار</h3>
+      <p>التعرف على مجتمع المستفيدين وتحديد الأهداف ← توفير الأدوات المناسبة لكل شكل ← الاختيار الفعلي وفق الأهداف والاحتياجات.</p>
+    </section>
+
+    <!-- رابعًا: معايير الاختيار حسب نوع المكتبة -->
+    <section class="card" id="sec4">
+      <h2>رابعًا: معايير الاختيار حسب نوع المكتبة</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>نوع المكتبة</th>
+              <th>الوظائف والسمات</th>
+              <th>معايير الاختيار الأساسية</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>المكتبات العامة</strong></td>
+              <td>تخدم الجميع مجانًا؛ وظائفها: تعليم، إعلام، تثقيف، ترويح (حسب جمعية المكتبات البريطانية).</td>
+              <td>الحجم: كبيرة (مراجع قيمة، متوسطة، مواد دراسية للطلاب)، صغيرة (مجموعة عامة صغيرة ومقترحات المستفيدين)، المجتمع المحلي، موضوعات الساعة، التاريخ المحلي والوطني، الموضوعية، الحذر في الموضوعات الحساسة (الجنس، الدين، الأخلاق، السياسة)، وعدم إغراقها بالقصص.</td>
+            </tr>
+            <tr>
+              <td><strong>المكتبات المتخصصة</strong></td>
+              <td>جمهور متجانس وموضوعات متخصصة (دوريات، نشرات، رسائل، مواصفات، مستخلصات، وكشافات ليزرية، مصغرات، مراجع).</td>
+              <td>التنويع، التوازن، الحداثة والتجديد، التوقيت المناسب، ومعرفة حاجات المتخصصين في المؤسسة الأم.</td>
+            </tr>
+            <tr>
+              <td><strong>المكتبات المدرسية</strong></td>
+              <td>تدعم المنهج، التعلم الذاتي، مهارات المعلومات، الهوايات، البيئة المحلية، والتنمية المهنية للمعلمين.</td>
+              <td>مصادر المنهج، المراجع، الثقافة العامة والتربية الوطنية، القصص والروايات الهادفة، والمواد السمعية البصرية وأوعية المعلمين.</td>
+            </tr>
+            <tr>
+              <td><strong>المكتبات الأكاديمية</strong></td>
+              <td>وظائفها: التعليم، البحث العلمي، وخدمة المجتمع.</td>
+              <td>أعداد الطلاب وتخصصاتهم ومستوياتهم، أعضاء هيئة التدريس وبحوثهم، المناهج، القرب أو البعد عن مكتبات أكاديمية أخرى، إقبال الطلاب، وطرق التدريس والتقويم.</td>
+            </tr>
+            <tr>
+              <td><strong>مكتبات الأطفال</strong></td>
+              <td>قصص هادفة، مراجع مبسطة، كتب تاريخية وجغرافية، دوريات بسيطة، وأفلام وأشرطة وأسطوانات.</td>
+              <td>الجانب الموضوعي (صدق وموضوعية بلا خداع)، الملائمة للسن (مصورة قبل 6، جغرافية 6–7، مغامرات/رحلات للذكور وعاطفية للإناث بعد 10)، والجانب المادي (الجاذبية، الانقرائية، التحمل والمتانة).</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- خامسًا: طرائق التزويد في المكتبات التقليدية والرقمية -->
+    <section class="card" id="sec5">
+      <h2>خامسًا: طرائق التزويد في المكتبات التقليدية والرقمية</h2>
+      <p>تطور التزويد بدأ قديمًا بالهدايا والوقف والمصادرة والنسخ، ثم تطور إلى الشراء والتبادل والإيداع.</p>
+
+      <ol>
+        <li>
+          <span class="term">الشراء:</span> يتم مباشرة من الناشر بنسبة تخفيض أو عبر مورد (سرعة وضمان وصول / تعويض وعمولة محدودة في الدوريات).
+          <ul>
+            <li><strong>أنواع أوامر الشراء:</strong> الطلب الاعتيادي (Order)، الطلب المستمر / المفتوح (S.O)، والطلب على البرهان / الفحص (Order on approval).</li>
+          </ul>
+        </li>
+        <li>
+          <span class="term">التبادل:</span> مقايضة دون عبء مادي؛ مفيد للمكتبات محدودة الإمكانات وأوقات الأزمات وتصريف الفائض.
+          <ul>
+            <li><strong>مواده:</strong> مطبوعات المكتبات الكبرى، الجامعات والرسائل، الجمعيات العلمية، المطبوعات الرسمية، المكررات، والمنظمات الدولية.</li>
+            <li><strong>خطواته:</strong> حصر المواد ← تحديد الجهات ← الاتفاق على الأسس (نسخة بنسخة أو بالقيمة العلمية) ← التنظيم ← التقويم.</li>
+            <li><strong>جهوده الدولية والعربية:</strong> الكسندر فاتيمار (1840–1850) وتسليم 50 نسخة لـ LC، اليونسكو (اتفاقيتا 1961، مجلة اليونسكو 1947، مؤتمرات منذ 1953، البرنامج العام للمعلومات)، «إفلا» ومبدأ الإتاحة العالمية للمطبوعات (UAP)، مواقع مثل Acqweb وCanadian Book Center Exchange؛ والنشاط العربي: المعاهدة الثقافية 1954، مؤتمر دمشق 1957، إصدارات الألكسو منذ 1970، قاعدة DATRIX عام 1987، واتحاد الجامعات العربية.</li>
+          </ul>
+        </li>
+        <li>
+          <span class="term">الإتاحة مقابل الملكية:</span> اللجوء للرقمية وقواعد البيانات عبر الإنترنت لتوفير النصوص الكاملة دون امتلاك مادي، وتنقسم إلى وطنية (مثل BUBL في بريطانيا) وتجارية (ملخصات أو فترات تجريبية أو اشتراكات).
+        </li>
+        <li>
+          <span class="term">الإهداء والاستهداء والترخيص:</span>
+          <ul>
+            <li><strong>الإهداء:</strong> يشترط ألا يكون مشروطًا بمكان خاص أو منع الإعارة أو البيع/التبادل، ورفض ما يخرج عن التخصص أو يسبب تكرارًا غير مرغوب، وتطبيق معايير الشراء لأن تكلفة الإضافة تعادل تكلفة الشراء.</li>
+            <li><strong>الاستهداء:</strong> طلب المكتبة هدية مجانية.</li>
+            <li><strong>الترخيص:</strong> السماح باستخدام مواد مكتبة أخرى بإذن أو جلبها بموافقة المكتبة الأم.</li>
+          </ul>
+        </li>
+        <li>
+          <span class="term">الإيداع:</span> إلزام المؤلف / الناشر / المطبعة بتسليم نسخ لجهة / مكتبة إيداع (قانوني أو محلي) لحفظ التزويد وحماية حقوق المؤلف. بدأ بمرسوم فرنسيس الأول (1537)، ثم أكسفورد (1610) والمتحف البريطاني والكونجرس (1870). عربيًا: مصر بقانون المطبوعات (1881) ثم دار الكتب (10 نسخ من الداخل و5 من الخارج مع قصوره تجاه بعض المواد كالحكومية والسمعية البصرية والدوريات)، لبنان (1959) (نسختان)، والعراق (قوانين 1910–1985 وتعديل الخمس نسخ أو الغرامة).
+        </li>
+        <li>
+          <span class="term">التزويد التعاوني:</span> بدأته أمريكا بخطة فارمنجتون (1942) – Farmington Plan، تطبيق (1948) بمشاركة 60 مكتبة لتغطية المطبوعات الأجنبية والدراسات العليا وتقسيم المناطق الجغرافية؛ ونتج عنها مشروع القانون 480 (1962) ومشروع الدراسات العليا للشراء والإعداد (1965)، كما طبقت العراق شراء نسخة وتصويرها وتوزيعها في السبعينيات.
+        </li>
+        <li>
+          <span class="term">الاستئجار:</span> استئجار مواد مثل القصص أو الأقراص الليزرية لفترة ثم إعادتها مقابل أجر زهيد، مثل شركة McNaughton.
+        </li>
+        <li>
+          <span class="term">التزويد الآلي والتقنيات الحديثة:</span>
+          <ul>
+            <li><strong>التطور:</strong> بدأ منذ 1945 في تكساس وأواخر الخمسينيات، وظهرت نظم مثل BOSS وLOLITA، ثم قواعد البيانات (On-Line / CD-ROM) في السبعينيات والثمانينيات، ثم أنظمة المكتبات المتكاملة (ILS) في أواخر الثمانينيات والتسعينيات.</li>
+            <li><strong>معايير اختيار الأوعية المحوسبة:</strong> المنتج، السوق واستقرار السعر، الأجهزة وصيانتها، البرامج وتحديثها، التكلفة المعقولة، إمكانية الفحص قبل الاقتناء، والاكتمال والموثوقية (إضافة للتوثيق وسهولة الاستخدام والتوافق والغرض التعليمي/الترفيهي/المنفعة).</li>
+            <li><strong>قرارات ومزايا الإلكترونية:</strong> الحاجة، التكلفة، القدرة على التجهيز والفهرسة والدعم، معايير الجودة والاسترجاع؛ ومزاياها في تعزيز البحث، كونها خيارًا وحيدًا أحيانًا، ومواجهة تضخم المطبوعات، واقتصاديات التخزين.</li>
+            <li><strong>التزويد عبر الإنترنت (On-Line Acquisition):</strong> يعتمد على الاتصالات (IP)، محاكاة المنافذ، PPP، الهواتف، الكوابل المحورية، الألياف الزجاجية، الموجات القصيرة، الأقمار الصناعية، والبريد الإلكتروني.</li>
+            <li><strong>بناء المجموعات الرقمية:</strong> التحويل الرقمي (الرقمنة)، اقتناء المصادر الرقمية المنتجة رقميًا، التزويد بالأصلية، الاشتراك في الخارجية، وإتاحة الروابط المجانية.</li>
+            <li><strong>الصرف الإلكتروني:</strong> يتطلب شبكة سريعة ونظامًا بنكيا وتشريعات بوسائل مثل البطاقة الائتمانية، النقود الإلكترونية، والصكوك الإلكترونية، وتأمينها بالتوقيع الإلكتروني والجدران النارية وأنظمة المراقبة.</li>
+            <li><strong>مواقع التزويد والعروض:</strong> Acqweb (منذ 1994)، Book Wire، ثمرات المطابع (عربي متخصص يحدث مرتين يوميًا ويصنف بديوي ومكتبة الفيصل)، Amazon، النيل والفرات، Blackwell (وخدماته: ميكروفيش الكتب القادمة، أشرطة MARC، والبث الانتقائي)، British Library (Inside)، BookList، Gale، Taylor &amp; Baker، Bowker، Brodart.</li>
+            <li><strong>نظم التزويد:</strong> نظام الأفق (Horizon) متكامل منذ 1994 (عربي/إنجليزي/فرنسي، متوافق مع MARC، يتابع أوامر الشراء والميزانيات والعملات والدوريات)، أنوفاك (Annovacq)، دوبيس / ليبيس (DOBIS/LIBIS)، والشبكات التعاونية (UTLAS، RLIN، OCLC)، ومواصفات النظام المثالي عند ريتشارد بوس، وفوائد الحوسبة ومشكلاتها (ربط الحسابات بالمؤسسة الأم، تنوع الأوامر والعملات، قياس أداء المورد، وتأخر المواد).</li>
+          </ul>
+        </li>
+      </ol>
+
+      <a href="#top" class="top-btn">↑ العودة لأعلى الصفحة</a>
+    </section>
+  </main>
+
+  <footer>
+    منصة الملخصات © 2026
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC9_88iHLv-oZ52417DeAm8FYwz0_jvQg0",
+      authDomain: "azhar-platform.firebaseapp.com",
+      databaseURL: "https://azhar-platform-default-rtdb.firebaseio.com",
+      projectId: "azhar-platform",
+      storageBucket: "azhar-platform.firebasestorage.app",
+      messagingSenderId: "1029197715164",
+      appId: "1:1029197715164:web:d6065ec3850168b9658619"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const reqId = localStorage.getItem("studentReqId");
+    if (!reqId) {
+      window.location.href = "index.html";
+    } else {
+      const snap = await get(ref(db, "requests/" + reqId));
+      const data = snap.val();
+      if (!data || data.status !== "approved") {
+        window.location.href = "waiting.html";
+      }
+    }
+  </script>
+
+</body>
+</html>

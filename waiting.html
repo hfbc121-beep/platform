@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>انتظار الموافقة | منصة الملخصات</title>
+  <style>
+    :root {
+      --primary: #0b5d3b;
+      --bg: #f4f7f5;
+      --white: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: var(--primary);
+      color: var(--white);
+      padding: 16px 24px;
+    }
+
+    .nav-container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 24px 16px;
+    }
+
+    .wait-card {
+      max-width: 480px;
+      width: 100%;
+      background: var(--white);
+      border: 1px solid #e2e8f0;
+      border-top: 5px solid var(--primary);
+      border-radius: 14px;
+      padding: 34px 24px;
+      text-align: center;
+      box-shadow: 0 10px 25px rgba(11, 93, 59, 0.07);
+    }
+
+    .loader {
+      width: 46px;
+      height: 46px;
+      border: 4px solid #d1fae5;
+      border-top-color: var(--primary);
+      border-radius: 50%;
+      margin: 0 auto 18px;
+      animation: spin 1s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    h1 {
+      color: var(--primary);
+      font-size: 1.25rem;
+      line-height: 1.7;
+      margin-bottom: 10px;
+    }
+
+    p {
+      color: var(--muted);
+      font-size: 0.95rem;
+      line-height: 1.6;
+    }
+
+    .status-note {
+      margin-top: 14px;
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">منصة الملخصات</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="wait-card">
+      <div class="loader" id="loader"></div>
+      <h1 id="mainMsg">تم إرسال طلب التسجيل برجاء انتظار قبول دخولك للمنصة</h1>
+      <p id="subMsg">خليك في الصفحة دي، أول ما يتم قبول طلبك هيدخلك على المنصة تلقائياً.</p>
+      <div class="status-note" id="statusNote"></div>
+    </div>
+  </main>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, onValue } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC9_88iHLv-oZ52417DeAm8FYwz0_jvQg0",
+      authDomain: "azhar-platform.firebaseapp.com",
+      databaseURL: "https://azhar-platform-default-rtdb.firebaseio.com",
+      projectId: "azhar-platform",
+      storageBucket: "azhar-platform.firebasestorage.app",
+      messagingSenderId: "1029197715164",
+      appId: "1:1029197715164:web:d6065ec3850168b9658619"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const reqId = localStorage.getItem("studentReqId");
+
+    if (!reqId) {
+      window.location.href = "index.html";
+    } else {
+      const reqRef = ref(db, "requests/" + reqId);
+
+      onValue(reqRef, (snapshot) => {
+        const data = snapshot.val();
+        if (!data) return;
+
+        if (data.status === "approved") {
+          document.getElementById("loader").style.display = "none";
+          document.getElementById("mainMsg").innerText = "تم قبول دخولك بنجاح!";
+          document.getElementById("statusNote").style.color = "#15803d";
+          document.getElementById("statusNote").innerText = "جاري تحويلك إلى صفحة المواد...";
+          setTimeout(() => {
+            window.location.href = "courses.html";
+          }, 900);
+        } else if (data.status === "rejected") {
+          document.getElementById("loader").style.display = "none";
+          document.getElementById("mainMsg").innerText = "عذراً، تم رفض طلب التسجيل";
+          document.getElementById("statusNote").style.color = "#b91c1c";
+          document.getElementById("statusNote").innerText = "سيتم إعادتك إلى صفحة التسجيل...";
+          setTimeout(() => {
+            localStorage.removeItem("studentReqId");
+            window.location.href = "index.html";
+          }, 1800);
+        }
+      });
+    }
+  </script>
+
+</body>
+</html>
