@@ -12,10 +12,8 @@
       --white: #ffffff;
       --text: #1e293b;
       --muted: #64748b;
-      --locked-bg: #f8fafc;
-      --locked-border: #cbd5e1;
-      --gold-bg: #fef3c7;
-      --gold-text: #b45309;
+      --accent-bg: #ecfdf5;
+      --accent-border: #10b981;
     }
 
     * {
@@ -123,6 +121,10 @@
       box-shadow: 0 14px 30px rgba(11, 93, 59, 0.11);
     }
 
+    .section-card.exam-card {
+      border-top-color: var(--primary-light);
+    }
+
     .card-top {
       display: flex;
       justify-content: space-between;
@@ -134,7 +136,7 @@
       width: 48px;
       height: 48px;
       border-radius: 12px;
-      background: #ecfdf5;
+      background: var(--accent-bg);
       color: var(--primary);
       display: flex;
       align-items: center;
@@ -153,11 +155,6 @@
     .open-pill {
       background: #dcfce7;
       color: #15803d;
-    }
-
-    .locked-pill {
-      background: var(--gold-bg);
-      color: var(--gold-text);
     }
 
     .section-card h2 {
@@ -192,47 +189,6 @@
       background: var(--primary-light);
     }
 
-    /* الخانة المقفولة */
-    .section-card.locked {
-      background: var(--locked-bg);
-      border-color: var(--locked-border);
-      border-top-color: #94a3b8;
-      opacity: 0.9;
-      cursor: not-allowed;
-    }
-
-    .section-card.locked:hover {
-      transform: none;
-      box-shadow: 0 10px 25px rgba(11, 93, 59, 0.06);
-    }
-
-    .section-card.locked .icon-box {
-      background: #e2e8f0;
-      color: #475569;
-    }
-
-    .btn-locked {
-      background: #e2e8f0;
-      color: #475569;
-      cursor: not-allowed;
-    }
-
-    .toast {
-      position: fixed;
-      bottom: 24px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #1e293b;
-      color: #ffffff;
-      padding: 12px 20px;
-      border-radius: 10px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
-      display: none;
-      z-index: 999;
-    }
-
     footer {
       text-align: center;
       padding: 16px;
@@ -264,11 +220,11 @@
   <main>
     <div class="page-head">
       <h1>اختر القسم اللي عايز تبدأ بيه</h1>
-      <p>المحتوى الأساسي متاح ليك دلوقتي، وقسم ليلة الامتحان هيتفتح في وقته المناسب</p>
+      <p>القسم العادي وقسم ليلة الامتحان متاحين ليك الآن</p>
     </div>
 
     <div class="cards-grid">
-      <!-- الخانة الأولى: الملخصات العادية (مفتوحة) -->
+      <!-- الخانة الأولى: الملخصات العادية -->
       <div class="section-card" onclick="goToNormalSummaries()">
         <div>
           <div class="card-top">
@@ -283,24 +239,22 @@
         </button>
       </div>
 
-      <!-- الخانة الثانية: ليلة الامتحان (مقفولة حالياً) -->
-      <div class="section-card locked" onclick="showLockedNotice()">
+      <!-- الخانة الثانية: ليلة الامتحان (مفتوحة وتودّي على final-exam.html) -->
+      <div class="section-card exam-card" onclick="goToFinalExam()">
         <div>
           <div class="card-top">
-            <div class="icon-box">🔒</div>
-            <span class="status-pill locked-pill">مقفول حالياً</span>
+            <div class="icon-box">⚡</div>
+            <span class="status-pill open-pill">متاح الآن</span>
           </div>
           <h2 style="margin-top: 14px;">ملخصات ليلة الامتحان</h2>
-          <p>مراجعات مركزة وخلاصة الليالي قبل الامتحانات — سيتم فتح هذا القسم في وقت ليالي الامتحانات.</p>
+          <p>مراجعات مركزة وخلاصة الليالي قبل الامتحانات لكل مواد الفرقة الثانية.</p>
         </div>
-        <button type="button" class="card-btn btn-locked" onclick="event.stopPropagation(); showLockedNotice();">
-          🔒 مقفول حالياً
+        <button type="button" class="card-btn btn-open" onclick="event.stopPropagation(); goToFinalExam();">
+          دخول ليلة الامتحان ←
         </button>
       </div>
     </div>
   </main>
-
-  <div class="toast" id="toastBox">🔒 قسم ملخصات ليلة الامتحان مقفول حالياً وهيتفتح وقت ليالي الامتحانات</div>
 
   <footer>
     منصة الملخصات © 2026
@@ -339,13 +293,8 @@
       window.location.href = "normal-summaries.html";
     };
 
-    window.showLockedNotice = function () {
-      const toast = document.getElementById("toastBox");
-      toast.style.display = "block";
-      clearTimeout(window.toastTimer);
-      window.toastTimer = setTimeout(() => {
-        toast.style.display = "none";
-      }, 2500);
+    window.goToFinalExam = function () {
+      window.location.href = "final-exam.html";
     };
   </script>
 
