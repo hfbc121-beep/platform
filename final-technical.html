@@ -1,0 +1,216 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>العمليات الفنية | ليلة الامتحان</title>
+  <style>
+    :root {
+      --primary: #0b5d3b;
+      --primary-light: #137a4f;
+      --bg: #f4f7f5;
+      --white: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background: var(--primary);
+      color: var(--white);
+      padding: 16px 24px;
+    }
+
+    .nav {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .nav a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+    }
+
+    .back-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+    }
+
+    main {
+      flex: 1;
+      max-width: 820px;
+      width: 100%;
+      margin: 40px auto;
+      padding: 0 16px;
+    }
+
+    .head {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .head h1 {
+      color: var(--primary);
+      font-size: 1.5rem;
+      margin-bottom: 6px;
+    }
+
+    .head p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .box {
+      background: var(--white);
+      border: 1.5px solid #dbe5df;
+      border-top: 5px solid var(--primary);
+      border-radius: 16px;
+      padding: 26px 20px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+      box-shadow: 0 10px 25px rgba(11, 93, 59, 0.06);
+    }
+
+    .box h2 {
+      font-size: 1.2rem;
+      margin-bottom: 8px;
+    }
+
+    .box p {
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+
+    .open-btn {
+      display: block;
+      text-decoration: none;
+      background: var(--primary);
+      color: var(--white);
+      padding: 12px 16px;
+      border-radius: 10px;
+      font-weight: 700;
+    }
+
+    .open-btn:hover {
+      background: var(--primary-light);
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      background: var(--white);
+      border-top: 1px solid #e2e8f0;
+    }
+
+    @media (max-width: 650px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav">
+      <a href="final-exam.html">العمليات الفنية • ليلة الامتحان</a>
+      <a href="final-exam.html" class="back-btn">→ رجوع للمواد</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="head">
+      <h1>اختر ملف ليلة الامتحان</h1>
+      <p>افتح الملف اللي محتاجه للعرض أو الطباعة</p>
+    </div>
+
+    <div class="grid">
+      <div class="box">
+        <div>
+          <h2>جزء الأسئلة والحل</h2>
+          <p>بنك الأسئلة والإجابات النموذجية (PDF)</p>
+        </div>
+        <a href="tech-questions-final.pdf" target="_blank" rel="noopener" class="open-btn">
+          فتح PDF الأسئلة ←
+        </a>
+      </div>
+
+      <div class="box">
+        <div>
+          <h2>الملخص</h2>
+          <p>ملخص العمليات الفنية ليلة الامتحان (PDF)</p>
+        </div>
+        <a href="tech-summary-final.pdf" target="_blank" rel="noopener" class="open-btn">
+          فتح PDF الملخص ←
+        </a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    منصة الملخصات © 2026
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const app = initializeApp({
+      apiKey: "AIzaSyC9_88iHLv-oZ52417DeAm8FYwz0_jvQg0",
+      authDomain: "azhar-platform.firebaseapp.com",
+      databaseURL: "https://azhar-platform-default-rtdb.firebaseio.com",
+      projectId: "azhar-platform",
+      storageBucket: "azhar-platform.firebasestorage.app",
+      messagingSenderId: "1029197715164",
+      appId: "1:1029197715164:web:d6065ec3850168b9658619"
+    });
+
+    const db = getDatabase(app);
+    const reqId = localStorage.getItem("studentReqId");
+    if (!reqId) {
+      window.location.href = "index.html";
+    } else {
+      const snap = await get(ref(db, "requests/" + reqId));
+      const data = snap.val();
+      if (!data || data.status !== "approved") {
+        window.location.href = "waiting.html";
+      }
+    }
+  </script>
+
+</body>
+</html>

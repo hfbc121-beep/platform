@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>مراجعات ليلة الامتحان | الفرقة الثانية</title>
+  <style>
+    :root {
+      --primary: #0b5d3b;
+      --primary-light: #137a4f;
+      --bg: #f4f7f5;
+      --white: #ffffff;
+      --text: #1e293b;
+      --muted: #64748b;
+      --locked-bg: #f8fafc;
+      --locked-border: #cbd5e1;
+      --gold-bg: #fef3c7;
+      --gold-text: #b45309;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    body {
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    header {
+      background-color: var(--primary);
+      color: var(--white);
+      padding: 16px 24px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+    }
+
+    .nav-container {
+      max-width: 1000px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .logo {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--white);
+      text-decoration: none;
+    }
+
+    .logo span {
+      display: block;
+      font-size: 0.78rem;
+      font-weight: 400;
+      color: #a7f3d0;
+    }
+
+    .back-btn {
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: var(--white);
+      padding: 6px 14px;
+      border-radius: 999px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      text-decoration: none;
+    }
+
+    .back-btn:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    main {
+      flex: 1;
+      max-width: 1000px;
+      width: 100%;
+      margin: 30px auto;
+      padding: 0 16px;
+    }
+
+    .page-head {
+      text-align: center;
+      margin-bottom: 26px;
+    }
+
+    .page-head h1 {
+      color: var(--primary);
+      font-size: 1.55rem;
+      margin-bottom: 8px;
+    }
+
+    .page-head p {
+      color: var(--muted);
+      font-size: 0.95rem;
+    }
+
+    .subjects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 18px;
+    }
+
+    .subject-card {
+      background: var(--white);
+      border: 1.5px solid #dbe5df;
+      border-top: 4px solid var(--primary);
+      border-radius: 14px;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 14px;
+      box-shadow: 0 8px 20px rgba(11, 93, 59, 0.05);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .subject-card:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 12px 24px rgba(11, 93, 59, 0.1);
+    }
+
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .status-pill {
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.78rem;
+      font-weight: 700;
+    }
+
+    .open-pill {
+      background: #dcfce7;
+      color: #15803d;
+    }
+
+    .locked-pill {
+      background: var(--gold-bg);
+      color: var(--gold-text);
+    }
+
+    .subject-card h2 {
+      font-size: 1.15rem;
+      color: var(--text);
+      margin-bottom: 6px;
+    }
+
+    .subject-card p {
+      color: var(--muted);
+      font-size: 0.88rem;
+      line-height: 1.5;
+    }
+
+    .card-btn {
+      display: block;
+      text-align: center;
+      text-decoration: none;
+      width: 100%;
+      border: none;
+      padding: 10px 14px;
+      border-radius: 9px;
+      font-size: 0.9rem;
+      font-weight: 700;
+      background: var(--primary);
+      color: var(--white);
+      cursor: pointer;
+      transition: 0.2s;
+    }
+
+    .card-btn:hover {
+      background: var(--primary-light);
+    }
+
+    .subject-card.locked {
+      background: var(--locked-bg);
+      border-color: var(--locked-border);
+      border-top-color: #94a3b8;
+      opacity: 0.92;
+    }
+
+    .subject-card.locked:hover {
+      transform: none;
+      box-shadow: 0 8px 20px rgba(11, 93, 59, 0.05);
+    }
+
+    .btn-locked {
+      background: #e2e8f0;
+      color: #475569;
+      cursor: not-allowed;
+    }
+
+    .btn-locked:hover {
+      background: #e2e8f0;
+    }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #1e293b;
+      color: #ffffff;
+      padding: 12px 20px;
+      border-radius: 10px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      display: none;
+      z-index: 999;
+    }
+
+    footer {
+      text-align: center;
+      padding: 16px;
+      color: var(--muted);
+      font-size: 0.85rem;
+      background: var(--white);
+      border-top: 1px solid #e2e8f0;
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="nav-container">
+      <a href="index.html" class="logo">
+        مراجعات ليلة الامتحان
+        <span>الفرقة الثانية • مكتبات ومعلومات وتكنولوجيا</span>
+      </a>
+      <a href="javascript:history.back()" class="back-btn">→ رجوع للأقسام</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="page-head">
+      <h1>اختر المادة للمراجعة</h1>
+      <p>مادة العمليات الفنية متاحة الآن، وباقي المواد هتتفتح حسب جدول الامتحانات</p>
+    </div>
+
+    <div class="subjects-grid">
+      <div class="subject-card locked">
+        <div>
+          <div class="card-top">
+            <span class="status-pill locked-pill">مقفول حالياً</span>
+          </div>
+          <h2>تاريخ التربية</h2>
+          <p>هيتم فتح مراجعة هذه المادة في موعدها المحدد</p>
+        </div>
+        <button type="button" class="card-btn btn-locked" onclick="showLockedNotice('تاريخ التربية')">
+          🔒 مقفول حالياً
+        </button>
+      </div>
+
+      <div class="subject-card locked">
+        <div>
+          <div class="card-top">
+            <span class="status-pill locked-pill">مقفول حالياً</span>
+          </div>
+          <h2>علم نفس النمو</h2>
+          <p>هيتم فتح مراجعة هذه المادة في موعدها المحدد</p>
+        </div>
+        <button type="button" class="card-btn btn-locked" onclick="showLockedNotice('علم نفس النمو')">
+          🔒 مقفول حالياً
+        </button>
+      </div>
+
+      <div class="subject-card locked">
+        <div>
+          <div class="card-top">
+            <span class="status-pill locked-pill">مقفول حالياً</span>
+          </div>
+          <h2>تطبيقات الحاسب الآلي</h2>
+          <p>هيتم فتح مراجعة هذه المادة في موعدها المحدد</p>
+        </div>
+        <button type="button" class="card-btn btn-locked" onclick="showLockedNotice('تطبيقات الحاسب الآلي')">
+          🔒 مقفول حالياً
+        </button>
+      </div>
+
+      <!-- المادة المفتوحة حالياً -->
+      <div class="subject-card">
+        <div>
+          <div class="card-top">
+            <span class="status-pill open-pill">متاح الآن</span>
+          </div>
+          <h2>العمليات الفنية</h2>
+          <p>مراجعة ليلة الامتحان والأسئلة المتوقعة</p>
+        </div>
+        <a href="final-technical.html" class="card-btn">فتح المراجعة ←</a>
+      </div>
+
+      <div class="subject-card locked">
+        <div>
+          <div class="card-top">
+            <span class="status-pill locked-pill">مقفول حالياً</span>
+          </div>
+          <h2>اقتصاد المعلومات</h2>
+          <p>هيتم فتح مراجعة هذه المادة في موعدها المحدد</p>
+        </div>
+        <button type="button" class="card-btn btn-locked" onclick="showLockedNotice('اقتصاد المعلومات')">
+          🔒 مقفول حالياً
+        </button>
+      </div>
+
+      <div class="subject-card locked">
+        <div>
+          <div class="card-top">
+            <span class="status-pill locked-pill">مقفول حالياً</span>
+          </div>
+          <h2>اللغة الإنجليزية</h2>
+          <p>هيتم فتح مراجعة هذه المادة في موعدها المحدد</p>
+        </div>
+        <button type="button" class="card-btn btn-locked" onclick="showLockedNotice('اللغة الإنجليزية')">
+          🔒 مقفول حالياً
+        </button>
+      </div>
+
+      <div class="subject-card locked">
+        <div>
+          <div class="card-top">
+            <span class="status-pill locked-pill">مقفول حالياً</span>
+          </div>
+          <h2>أجهزة العرض</h2>
+          <p>هيتم فتح مراجعة هذه المادة في موعدها المحدد</p>
+        </div>
+        <button type="button" class="card-btn btn-locked" onclick="showLockedNotice('أجهزة العرض')">
+          🔒 مقفول حالياً
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <div class="toast" id="toastBox">🔒 مراجعة هذه المادة مقفولة حالياً</div>
+
+  <footer>
+    منصة الملخصات © 2026
+  </footer>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+    import { getDatabase, ref, get } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyC9_88iHLv-oZ52417DeAm8FYwz0_jvQg0",
+      authDomain: "azhar-platform.firebaseapp.com",
+      databaseURL: "https://azhar-platform-default-rtdb.firebaseio.com",
+      projectId: "azhar-platform",
+      storageBucket: "azhar-platform.firebasestorage.app",
+      messagingSenderId: "1029197715164",
+      appId: "1:1029197715164:web:d6065ec3850168b9658619"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+
+    const reqId = localStorage.getItem("studentReqId");
+    if (!reqId) {
+      window.location.href = "index.html";
+    } else {
+      const snap = await get(ref(db, "requests/" + reqId));
+      const data = snap.val();
+      if (!data || data.status !== "approved") {
+        window.location.href = "waiting.html";
+      }
+    }
+
+    window.showLockedNotice = function (subjectName) {
+      const toast = document.getElementById("toastBox");
+      toast.textContent = `🔒 مراجعة ${subjectName} مقفولة حالياً وهتتفتح في موعدها`;
+      toast.style.display = "block";
+      clearTimeout(window.toastTimer);
+      window.toastTimer = setTimeout(() => {
+        toast.style.display = "none";
+      }, 2500);
+    };
+  </script>
+
+</body>
+</html>
